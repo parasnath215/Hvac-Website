@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unitech Aircon Website Guide</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #222;
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+    h1, h2, h3 { color: #0f3560; }
+    h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 8px; }
+    .note {
+      background: #f8fafc;
+      border-left: 4px solid #2563eb;
+      padding: 10px 12px;
+      margin: 12px 0;
+    }
+    ul, ol { margin-top: 8px; }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 10px 0 20px;
+    }
+    th, td {
+      border: 1px solid #d1d5db;
+      text-align: left;
+      padding: 8px;
+      vertical-align: top;
+    }
+    th {
+      background: #f3f4f6;
+    }
+  </style>
+</head>
+<body>
+  <h1>Unitech Aircon Website Operations Guide (Non-Technical)</h1>
+  <p><strong>Purpose:</strong> This document explains, in simple words, how to manage products, images, brochures, and customer enquiries on the Unitech Aircon website.</p>
+
+  <h2>1) Quick Overview</h2>
+  <ul>
+    <li>The website has a public side (what customers see) and an admin side (for your team).</li>
+    <li>Products are managed from the admin panel.</li>
+    <li>Contact form submissions are saved automatically and shown in the admin enquiry section.</li>
+    <li>Images and brochure PDFs are stored in Supabase storage and linked to each product record.</li>
+  </ul>
+
+  <h2>2) Where You Manage Things</h2>
+  <table>
+    <tr>
+      <th>Task</th>
+      <th>Where to do it</th>
+    </tr>
+    <tr>
+      <td>Login to admin</td>
+      <td><strong>/admin/login</strong></td>
+    </tr>
+    <tr>
+      <td>Add / Edit / Delete products</td>
+      <td><strong>/admin</strong> (Products page)</td>
+    </tr>
+    <tr>
+      <td>View customer enquiries</td>
+      <td><strong>/admin/enquiries</strong></td>
+    </tr>
+    <tr>
+      <td>Customer contact form</td>
+      <td><strong>/contact</strong> (public page)</td>
+    </tr>
+  </table>
+
+  <h2>3) Admin Login (Simple Flow)</h2>
+  <ol>
+    <li>Open <strong>/admin/login</strong>.</li>
+    <li>Enter admin email and password.</li>
+    <li>Click <strong>Sign In</strong>.</li>
+    <li>If login is successful, you go to the Products management page.</li>
+  </ol>
+
+  <h2>4) How to Add a New Product</h2>
+  <ol>
+    <li>Go to <strong>/admin</strong>.</li>
+    <li>Click <strong>Add Product</strong>.</li>
+    <li>Fill required fields:
+      <ul>
+        <li>Title</li>
+        <li>Category</li>
+        <li>Sub-category</li>
+      </ul>
+    </li>
+    <li>Fill optional fields like description, price, capacity, features, sort order.</li>
+    <li>Upload image (or paste image URL).</li>
+    <li>Upload brochure PDF (or paste brochure URL).</li>
+    <li>Keep <strong>Active</strong> checked if you want it visible on the website.</li>
+    <li>Click <strong>Add Product</strong>.</li>
+  </ol>
+
+  <h2>5) How to Update an Existing Product</h2>
+  <ol>
+    <li>Go to <strong>/admin</strong>.</li>
+    <li>Find the product in the table.</li>
+    <li>Click the <strong>Edit (pencil)</strong> icon.</li>
+    <li>Update fields you need (title, price, image, brochure, etc.).</li>
+    <li>Click <strong>Update Product</strong>.</li>
+  </ol>
+
+  <h2>6) How to Hide / Show a Product</h2>
+  <ul>
+    <li>Each product has status: <strong>Active</strong> or <strong>Hidden</strong>.</li>
+    <li>Click the status badge in admin table to toggle it.</li>
+    <li><strong>Active</strong> products appear on the public website.</li>
+    <li><strong>Hidden</strong> products are not shown to customers.</li>
+  </ul>
+
+  <h2>7) How to Delete a Product</h2>
+  <ol>
+    <li>Go to <strong>/admin</strong>.</li>
+    <li>Click the <strong>Delete (trash)</strong> icon.</li>
+    <li>Confirm deletion.</li>
+  </ol>
+  <div class="note">
+    Important: Deleting a product removes the product record from database. Uploaded files (image/PDF) in storage may still remain unless manually cleaned from storage.
+  </div>
+
+  <h2>8) Images and Brochures: How They Work</h2>
+  <h3>Product Image</h3>
+  <ul>
+    <li>You can upload a file directly in admin, or paste an image URL.</li>
+    <li>Uploaded images are saved in the Supabase bucket named <strong>product-images</strong>.</li>
+    <li>The final image link is saved in the product's <strong>image_url</strong> field.</li>
+  </ul>
+
+  <h3>Product Brochure (PDF)</h3>
+  <ul>
+    <li>You can upload only PDF via admin upload, or paste a public PDF URL.</li>
+    <li>Uploaded brochures are saved in Supabase bucket <strong>product-brochures</strong>.</li>
+    <li>The brochure link is saved in <strong>brochure_url</strong>.</li>
+    <li>On product detail page, customers can download/open this PDF.</li>
+  </ul>
+
+  <h2>9) Categories and Sub-categories (How They Are Linked)</h2>
+  <ul>
+    <li>Categories are fixed options in the system (for example VRF Systems, Ducted Systems, Chillers, Others).</li>
+    <li>When you select a category, the sub-category list changes automatically to matching options.</li>
+    <li>This prevents wrong combinations and keeps product data clean.</li>
+  </ul>
+  <div class="note">
+    Current behavior: categories are pre-defined in code. They are not created from admin panel yet.
+  </div>
+
+  <h2>10) How Products and Filters Are Connected on Website</h2>
+  <ul>
+    <li>In header menu, <strong>Products</strong> has category dropdown.</li>
+    <li>When category is clicked, website opens products page with filter in URL (example: <strong>?category=chillers</strong>).</li>
+    <li>This helps customers directly land on the right category view.</li>
+    <li>Product page search and category filters work together.</li>
+  </ul>
+
+  <h2>11) Contact Page: How Data Is Stored</h2>
+  <p>When a customer submits the contact form:</p>
+  <ol>
+    <li>Data is saved in Supabase table <strong>enquiries</strong>.</li>
+    <li>Saved fields include: Name, Phone, Email, Requirement Type, Message, Date/Time.</li>
+    <li>After saving, the system also opens WhatsApp with pre-filled enquiry text for quick follow-up.</li>
+  </ol>
+
+  <h2>12) How Admin Enquiry Section Is Linked</h2>
+  <ul>
+    <li>Admin Enquiries page (<strong>/admin/enquiries</strong>) reads from the same <strong>enquiries</strong> table.</li>
+    <li>So every contact form submission appears automatically in admin.</li>
+    <li>You can:
+      <ul>
+        <li>Mark enquiry as Read/Unread</li>
+        <li>Filter by All / Unread / Read</li>
+        <li>Delete enquiry</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2>13) Simple Data Relationship Map</h2>
+  <ul>
+    <li><strong>Public Contact Form</strong> → saves to <strong>enquiries table</strong> → visible in <strong>Admin Enquiries</strong>.</li>
+    <li><strong>Admin Product Form</strong> → saves to <strong>products table</strong> + uploads to storage buckets.</li>
+    <li><strong>products.image_url</strong> points to uploaded image.</li>
+    <li><strong>products.brochure_url</strong> points to uploaded PDF brochure.</li>
+    <li><strong>Public Product pages</strong> read product details + image + brochure link from same product record.</li>
+  </ul>
+
+  <h2>14) Common Practical Tips (For Non-Technical Team)</h2>
+  <ul>
+    <li>Use clear product titles and correct category/sub-category first.</li>
+    <li>Keep brochure files in PDF only.</li>
+    <li>Use <strong>Hidden</strong> status instead of deleting, if unsure.</li>
+    <li>Use sort order to control display position.</li>
+    <li>After updates, open the public product page once to verify image and brochure open correctly.</li>
+  </ul>
+
+  <h2>15) Optional Future Improvements</h2>
+  <ul>
+    <li>Add category management from admin panel (currently fixed in code).</li>
+    <li>Auto-delete old image/brochure files from storage when replacing/deleting products.</li>
+    <li>Add export (CSV/Excel) for enquiries.</li>
+  </ul>
+
+  <p><strong>Prepared for:</strong> Unitech Aircon Team</p>
+  <p><strong>Document type:</strong> Business-friendly operational guide</p>
+</body>
+</html>

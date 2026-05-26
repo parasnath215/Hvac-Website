@@ -23,3 +23,13 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+# Laravel / PHP specifics
+/vendor/
+/php-8.5.6-Win32-vs17-x64/
+/composer.phar
+/public/hot
+/database/database.sqlite
+/storage/app/public/products/
+/bootstrap/cache/*
+!/bootstrap/cache/.gitignore
